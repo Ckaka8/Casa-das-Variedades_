@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Casa das Variedades</title>
+  <meta name="description" content="Mercado profissional que atende varejo e atacado. Produtos, serviços, localização e pedidos online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Paleta Azul */
+      --azul-900:#0A2540; /* primária escura */
+      --azul-600:#1E88E5; /* destaque */
+      --azul-100:#E3F2FD; /* fundo suave */
+      --cinza-900:#0f172a;
+      --cinza-700:#334155;
+      --cinza-500:#64748b;
+      --cinza-100:#f1f5f9;
+      --white:#ffffff;
+      --shadow:0 10px 25px rgba(2,8,23,.08);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial; color:var(--cinza-900); background:#fff}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    /* Layout base */
+    .container{width:min(1100px, 92%);margin-inline:auto}
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e7eb}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--azul-900),var(--azul-600));box-shadow:var(--shadow)}
+    .brand h1{font-size:1.1rem;margin:0;font-weight:800;letter-spacing:.2px;color:var(--azul-900)}
+    .menu{display:flex;align-items:center;gap:1.1rem}
+    .menu a{padding:.55rem .8rem;border-radius:10px;font-weight:600;color:var(--cinza-700)}
+    .menu a:hover{background:var(--azul-100);color:var(--azul-900)}
+    .cta{padding:.65rem 1rem;border-radius:999px;background:var(--azul-600);color:#fff;font-weight:700;box-shadow:var(--shadow)}
+    .cta:hover{filter:brightness(.95)}
+    .burger{display:none;border:0;background:transparent;padding:.25rem}
+    .burger span{display:block;width:26px;height:3px;background:var(--azul-900);margin:5px 0;border-radius:3px}
+
+    @media (max-width: 900px){
+      .menu{display:none;position:absolute;inset:64px 0 auto 0;background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 4%;flex-direction:column;align-items:flex-start}
+      .menu.open{display:flex}
+      .burger{display:block}
+    }
+    /* Hero */
+    .hero{background:radial-gradient(1200px 400px at 50% -10%, var(--azul-100), #fff);padding:56px 0 28px}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+    .kicker{display:inline-block;font-weight:700;color:var(--azul-600);background:rgba(30,136,229,.1);padding:6px 12px;border-radius:999px}
+    .hero h2{font-size:clamp(1.8rem, 3.5vw, 3rem);line-height:1.1;margin:.6rem 0;color:var(--azul-900)}
+    .hero p{font-size:1.05rem;color:var(--cinza-700);max-width:56ch}
+    .hero-cta{display:flex;gap:.8rem;margin-top:1.2rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;border:1px solid transparent;border-radius:12px;padding:.85rem 1.1rem;font-weight:700}
+    .btn.primary{background:var(--azul-600);color:#fff}
+    .btn.secondary{background:#fff;border-color:#e2e8f0;color:var(--azul-900)}
+    .hero-card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .hero-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .pill{font-size:.85rem;font-weight:700;color:var(--azul-900);background:var(--azul-100);padding:10px 12px;border-radius:12px;text-align:center}
+
+    @media (max-width: 900px){
+      .hero .wrap{grid-template-columns:1fr}
+    }
+
+    /* Section */
+    section{padding:64px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px;gap:20px}
+    .section-head h3{margin:0;font-size:clamp(1.45rem,2.5vw,2rem);color:var(--azul-900)}
+    .section-head p{margin:0;color:var(--cinza-700)}
+
+    /* Cards grid */
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-4{grid-template-columns:repeat(4,1fr)}
+    @media (max-width: 1000px){
+      .grid.cols-3{grid-template-columns:repeat(2,1fr)}
+      .grid.cols-4{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 620px){
+      .grid.cols-3,.grid.cols-4{grid-template-columns:1fr}
+    }
+
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .card-body{padding:14px}
+    .price{font-weight:800;color:var(--azul-900)}
+    .tag{display:inline-block;font-size:.75rem;background:var(--azul-100);color:var(--azul-900);padding:6px 10px;border-radius:999px;font-weight:700}
+
+    /* Sobre */
+    .sobre{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+    .sobre .box{background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+    @media (max-width: 900px){.sobre{grid-template-columns:1fr}}
+
+    /* Serviços */
+    .serv-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--azul-100),#fff);display:grid;place-items:center;border:1px solid #e5e7eb}
+
+    /* Localização */
+    .map{width:100%;height:360px;border:0;border-radius:16px;box-shadow:var(--shadow)}
+
+    /* Footer */
+    footer{background:var(--azul-900);color:#cbd5e1;padding:40px 0 28px;margin-top:30px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
+    .footer-brand{display:flex;align-items:center;gap:12px}
+    .footer-brand .logo{box-shadow:none}
+    .footer a{color:#e2e8f0}
+    .copy{margin-top:18px;font-size:.9rem;color:#94a3b8}
+    @media (max-width: 840px){.footer-grid{grid-template-columns:1fr}}
+
+  .btn {
+  display: inline-block;
+  background-color: #25D366; /* Verde oficial do WhatsApp */
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #1ebe57; /* Tom mais escuro no hover */
+}
+</style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="img/logo.png" alt="Logo Mercado Azul" class="logo">
+        <h1>Casa das Variedades</h1>
+      </div>
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="menu" role="navigation" aria-label="Principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre Nós</a>
+        <a href="#varejo">Produtos Varejo</a>
+        <a href="#atacado">Produtos Atacado</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#contato">Contato</a>
+        <a class="cta" href="https://wa.me/5599999999999" target="_blank" rel="noopener">Fazer Pedido</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="container wrap">
+      <div>
+        <span class="kicker">Varejo & Atacado</span>
+        <h2>Seu Mercado de Confiança<br> com preços justos e atendimento ágil</h2>
+        <p>Atendemos consumidores e empresas com um portfólio completo de alimentos, bebidas, limpeza e utilidades. Condições especiais no atacado e entrega rápida.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#varejo">Conheça nossos produtos</a>
+          <a class="btn secondary" href="#atacado">Cotar no atacado</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div class="pill">Entrega para sua região</div>
+          <div class="pill">Descontos no volume</div>
+          <div class="pill">Pagamento facilitado</div>
+          <div class="pill">Atendimento B2B</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NÓS -->
+  <section id="sobre">
+    <div class="container">
+      <div class="section-head">
+        <h3>Sobre Nós</h3>
+        <p>História, missão e compromisso com a sua compra</p>
+      </div>
+      <div class="sobre">
+        <div class="box">
+          <h4 style="margin:0 0 8px 0;color:var(--azul-900)">Quem somos</h4>
+          <p style="margin:0 0 10px 0;color:var(--cinza-700)">Somos um mercado que une praticidade do varejo com os melhores preços do atacado. Desde 2015, abastecemos famílias e empresas com curadoria de marcas confiáveis, logística eficiente e atendimento próximo.</p>
+          <ul style="margin:0;padding-left:18px;color:var(--cinza-700)">
+            <li>Portfólio amplo: alimentos, bebidas, limpeza e utilidades</li>
+            <li>Equipe treinada e atendimento consultivo para empresas</li>
+            <li>Parcerias com fornecedores para garantir preço e disponibilidade</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4 style="margin:0 0 8px 0;color:var(--azul-900)">Nossos diferenciais</h4>
+          <p style="margin:0 0 10px 0;color:var(--cinza-700)">Transparência, agilidade e condições comerciais flexíveis. Oferecemos programas de fidelidade, pedidos por WhatsApp e entregas programadas.</p>
+          <div class="grid cols-3">
+            <div class="card" style="padding:14px;text-align:center">
+              <span class="tag">Qualidade</span>
+              <p style="margin:10px 0 0">Marcas selecionadas</p>
+            </div>
+            <div class="card" style="padding:14px;text-align:center">
+              <span class="tag">Economia</span>
+              <p style="margin:10px 0 0">Preços competitivos</p>
+            </div>
+            <div class="card" style="padding:14px;text-align:center">
+              <span class="tag">Agilidade</span>
+              <p style="margin:10px 0 0">Entrega rápida</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS VAREJO -->
+  <section id="varejo">
+    <div class="container">
+      <div class="section-head">
+        <h3>Produtos no Varejo</h3>
+        <p>Itens mais buscados para o dia a dia</p>
+      </div>
+      <div class="grid cols-4">
+        <!-- Card Produto Varejo - Duplicar conforme necessário -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop" alt="Arroz branco 5kg" loading="lazy" />
+          <div class="card-body">
+            <h4 style="margin:0 0 6px 0">Arroz Branco 5kg</h4>
+            <p class="price">R$ 24,90</p>
+            <a class="btn primary" style="margin-top:8px" href="https://wa.me/5599999999999?text=Quero%20comprar%20Arroz%205kg" target="_blank" rel="noopener">Comprar agora</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1542442828-28721969c3d2?q=80&w=1200&auto=format&fit=crop" alt="Feijão carioca 1kg" loading="lazy" />
+          <div class="card-body">
+            <h4 style="margin:0 0 6px 0">Feijão Carioca 1kg</h4>
+            <p class="price">R$ 8,90</p>
+            <a class="btn primary" style="margin-top:8px" href="https://wa.me/5599999999999?text=Quero%20comprar%20Feijao%201kg" target="_blank" rel="noopener">Comprar agora</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1510626176961-4b57d4fbad03?q=80&w=1200&auto=format&fit=crop" alt="Óleo de soja 900ml" loading="lazy" />
+          <div class="card-body">
+            <h4 style="margin:0 0 6px 0">Óleo de Soja 900ml</h4>
+            <p class="price">R$ 6,49</p>
+            <a class="btn primary" style="margin-top:8px" href="https://wa.me/5599999999999?text=Quero%20comprar%20Oleo%20900ml" target="_blank" rel="noopener">Comprar agora</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1597783670490-5cc8b53f231a?q=80&w=1200&auto=format&fit=crop" alt="Açúcar refinado 1kg" loading="lazy" />
+          <div class="card-body">
+            <h4 style="margin:0 0 6px 0">Açúcar Refinado 1kg</h4>
+            <p class="price">R$ 4,99</p>
+            <a class="btn primary" style="margin-top:8px" href="https://wa.me/5599999999999?text=Quero%20comprar%20Acucar%201kg" target="_blank" rel="noopener">Comprar agora</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS ATACADO -->
+  <section id="atacado" style="background:var(--azul-100)">
+    <div class="container">
+      <div class="section-head">
+        <h3>Produtos no Atacado</h3>
+        <p>Condições especiais para volume e empresas</p>
+      </div>
+      <div class="grid cols-3">
+        <!-- Card Produto Atacado - Duplicar conforme necessário -->
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">Caixa c/ 30 un</span>
+            <h4 style="margin:10px 0 6px 0">Leite UHT Integral 1L</h4>
+            <p style="margin:0 0 10px 0;color:var(--cinza-700)">Ideal para cafeterias e mercados. Validade 90 dias.</p>
+            <p class="price">R$ 109,90 / caixa</p>
+            <a class="btn secondary" style="margin-top:8px" href="https://wa.me/5599999999999?text=Quero%20cotacao%20Leite%20UHT%20%28caixa%2030%29" target="_blank" rel="noopener">Solicitar orçamento</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">Fardo c/ 20kg</span>
+            <h4 style="margin:10px 0 6px 0">Açúcar Cristal</h4>
+            <p style="margin:0 0 10px 0;color:var(--cinza-700)">Fornecedor homologado. Consistência e pureza.</p>
+            <p class="price">R$ 94,00 / fardo</p>
+            <a class="btn secondary" style="margin-top:8px" href="https://wa.me/5599999999999?text=Quero%20cotacao%20Acucar%20Cristal%2020kg" target="_blank" rel="noopener">Solicitar orçamento</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">Palete</span>
+            <h4 style="margin:10px 0 6px 0">Água Mineral 500ml</h4>
+            <p style="margin:0 0 10px 0;color:var(--cinza-700)">Lotes com paletização e frete sob consulta.</p>
+            <p class="price">Sob consulta</p>
+            <a class="btn secondary" style="margin-top:8px" href="https://wa.me/5599999999999?text=Quero%20cotacao%20Agua%20500ml%20%28palete%29" target="_blank" rel="noopener">Solicitar orçamento</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <h3>Serviços</h3>
+        <p>Mais comodidade para o seu abastecimento</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card" style="padding:16px;display:flex;gap:12px;align-items:flex-start">
+          <div class="serv-icon" aria-hidden="true">
+            <!-- Ícone Caminhão -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7V10z" stroke="#1E88E5" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <h4 style="margin:0;color:var(--azul-900)">Entrega Programada</h4>
+            <p style="margin:6px 0 0;color:var(--cinza-700)">Rotas semanais e agendamento conforme a sua demanda.</p>
+          </div>
+        </div>
+        <div class="card" style="padding:16px;display:flex;gap:12px;align-items:flex-start">
+          <div class="serv-icon" aria-hidden="true">
+            <!-- Ícone Handshake -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 12l5-5 5 5 5-5 5 5" stroke="#1E88E5" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <h4 style="margin:0;color:var(--azul-900)">Condições para Empresas</h4>
+            <p style="margin:6px 0 0;color:var(--cinza-700)">Tabela B2B, faturamento e contratos com prazos negociados.</p>
+          </div>
+        </div>
+        <div class="card" style="padding:16px;display:flex;gap:12px;align-items:flex-start">
+          <div class="serv-icon" aria-hidden="true">
+            <!-- Ícone Cartão -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" stroke="#1E88E5" stroke-width="1.5"/><path d="M2 10h20" stroke="#1E88E5" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <h4 style="margin:0;color:var(--azul-900)">Pagamentos Flexíveis</h4>
+            <p style="margin:6px 0 0;color:var(--cinza-700)">Pix, cartões, boleto (para CNPJ aprovado) e link de pagamento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section id="localizacao">
+  <h2>Onde Estamos</h2>
+  <div class="container localizacao">
+    
+    <!-- MAPA CORRETO -->
+    <iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.988611949751!2d-39.525031825779195!3d-6.523120463769538!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7a2f704817caef1%3A0x6cdade2d8d98a4e7!2sR%20Joaquim%20Vieira%20Nobre%2C%20135%20-%20Centro%2C%20Juc%C3%A1s%20-%20CE%2C%2063580-000!5e0!3m2!1sen!2sbr!4v1755546161897!5m2!1sen!2sbr" 
+  width="100%" 
+  height="400" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+    <!-- INFORMAÇÕES -->
+    <div class="info">
+      <h3>Casas das Variedades — Matriz</h3>
+      <p>Rua Joaquim Vieira Nobre, Nº 135, Em frente ao Banco do Brasil em Jucás — Centro<br>
+      Cidade/UF — CEP 63580-000</p>
+      <p><strong>Horários:</strong> Seg a Sáb 7h–20h, Dom 8h–14h</p>
+      <p><strong>Telefone:</strong> (00) 0000-0000<br>
+      <strong>WhatsApp:</strong> (00) 9 0000-0000</p>
+      <a href="https://wa.me/5599999999999" target="_blank" class="btn">Fazer Pedido no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+  <!-- CONTATO / RODAPÉ -->
+  <section id="contato" style="padding-bottom:20px">
+    <div class="container">
+      <div class="section-head">
+        <h3>Fale Conosco</h3>
+        <p>Tire dúvidas, cotações e pedidos</p>
+      </div>
+      <form class="card" style="padding:16px" onsubmit="enviarMensagem(event)">
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label for="nome" style="display:block;font-weight:600;margin-bottom:6px">Nome</label>
+            <input id="nome" name="nome" type="text" required placeholder="Seu nome" style="width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:10px">
+          </div>
+          <div>
+            <label for="email" style="display:block;font-weight:600;margin-bottom:6px">E-mail</label>
+            <input id="email" name="email" type="email" required placeholder="voce@email.com" style="width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:10px">
+          </div>
+          <div style="grid-column:1/-1">
+            <label for="mensagem" style="display:block;font-weight:600;margin-bottom:6px">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Como podemos ajudar?" style="width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:10px"></textarea>
+          </div>
+        </div>
+        <button class="btn primary" type="submit" style="margin-top:12px">Enviar</button>
+        <p id="retorno" style="margin:10px 0 0;color:var(--cinza-700)"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="logo" aria-hidden="true"></div>
+          <strong>Casa das Variedades</strong>
+        </div>
+        <p style="margin:10px 0 0">Atendemos varejo e atacado com transparência e preço justo. Seu abastecimento em um só lugar.</p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 12px;color:#e2e8f0">Links</h4>
+        <nav class="foot-links" style="display:grid;gap:6px">
+          <a href="#sobre">Sobre</a>
+          <a href="#varejo">Varejo</a>
+          <a href="#atacado">Atacado</a>
+          <a href="#servicos">Serviços</a>
+        </nav>
+      </div>
+      <div>
+        <h4 style="margin:0 0 12px;color:#e2e8f0">Contato</h4>
+        <p style="margin:0">(00) 0000-0000</p>
+        <p style="margin:6px 0 0">contato@casadasvariedades.com.br</p>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="container copy">© <span id="year"></span> Casa das Variedades. Todos os direitos reservados.</div>
+  </footer>
+
+  <script>
+    // Menu mobile
+    const burger = document.querySelector('.burger');
+    const menu = document.getElementById('menu');
+    burger?.addEventListener('click', ()=>{
+      const open = menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Ano no footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Formulário (exemplo: abre WhatsApp com mensagem formatada)
+    function enviarMensagem(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+      const texto = encodeURIComponent(`Olá, sou ${nome} (${email}). %0A${mensagem}`);
+      const url = `https://wa.me/5599999999999?text=${texto}`; // 👉 troque para seu número
+      window.open(url,'_blank');
+      document.getElementById('retorno').textContent = 'Abrimos o WhatsApp com sua mensagem. Caso não abra, verifique o bloqueador de pop-ups.';
+    }
+  </script>
+</body>
+</html>
